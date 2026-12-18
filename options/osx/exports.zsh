@@ -26,19 +26,11 @@ GNUMANPATH=$HOMEBREW_PREFIX/opt/coreutils/libexec/gnuman
 CARGO_BIN=~/.cargo/bin
 RUST_SRC_PATH=~/code/sources/rust/src
 
-# java stuff
-if /usr/libexec/java_home -v1.8 &>/dev/null; then
-  export JAVA_8_HOME=$(/usr/libexec/java_home -v1.8)
-  export JAVA_HOME=$JAVA_8_HOME
-fi
-
 mountpath () {
   PATH="/bin:/usr/local/bin:/usr/bin:/usr/sbin:/sbin"
   [[ -d "$HOMEBREW_BIN" ]] && PATH="$HOMEBREW_BIN:$PATH"
   PATH="$CUSTOM_SCRIPTS:$PATH"
   [[ -d "$GNUBIN_PATH" ]] && PATH="$GNUBIN_PATH:$PATH"
-  # unguarded these prepend a bare "/bin" when the variable is empty
-  [[ -n "$JAVA_HOME" ]] && PATH="$JAVA_HOME/bin:$PATH"
   [[ -d "$CARGO_BIN" ]] && PATH="$CARGO_BIN:$PATH"
   [[ -d "$RUST_SRC_PATH" ]] && PATH="$RUST_SRC_PATH:$PATH"
   [[ -d ~/.docker/bin ]] && PATH="$PATH:$HOME/.docker/bin"
